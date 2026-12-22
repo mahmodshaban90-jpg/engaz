@@ -3,7 +3,7 @@ import { PROMPT, TOOLS } from "./character.ts";
 
 const SITE = "https://mahmodshaban90-jpg.github.io";
 const MODEL = Deno.env.get("LIVE_MODEL") ?? "gemini-live-1";
-const VOICE = Deno.env.get("LIVE_VOICE") ?? "Puck";
+const VOICE = Deno.env.get("LIVE_VOICE") ?? "Mako";
 const MINUTES = 5, PER_CALLER = 6, PER_DAY = Number(Deno.env.get("LIVE_PER_DAY") ?? 60);
 // شروط جوجل: الباقة المجانية ممنوعة لزوار أوروبا وبريطانيا وسويسرا
 const PAID_ONLY = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB".split(" "));
