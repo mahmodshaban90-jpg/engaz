@@ -1,5 +1,5 @@
-/* تميمة إنجاز: بتفهم طلب الزائر (كتابة أو صوت أو زرار)، ترد عليه، وتوديه للجزء المناسب.
-   الردود كلها هنا. لو اتغيّر نص رد، الصوت بتاعه في assets/voice لازم يتسجّل من جديد. */
+/* تميمة إنجاز: أول ما الزائر يدوس عليها بتفتح مكالمة صوت مباشرة (assets/live.js).
+   لو المكالمة مش متاحة، بترجع للردود الجاهزة اللي هنا. لو اتغيّر نص رد، الصوت بتاعه في assets/voice لازم يتسجّل من جديد. */
 (() => {
   const $ = s => document.querySelector(s);
   const VOICE = window.ENGAZ_VOICE || {};
@@ -131,6 +131,9 @@
     a.chips.forEach(c => chip(LABEL[c], () => answer(c, LABEL[c])));
     speak(id);
     if (asked) window.track("ask", id);
+    visit(a);
+  };
+  const visit = a => {
     if (a.f) gallery.set(a.f);
     if (a.go) {
       const sec = document.getElementById(a.go), el = a.go === "work" ? $("#filters") : sec;   // في المعرض نقف عند الصور نفسها
@@ -139,37 +142,69 @@
     }
   };
 
+  /* ---------- المكالمة ---------- */
+  const LIVE = window.ENGAZ_LIVE, bar = $("#gCall"), form = $("#gForm"), micBtn = $("#gMicOff");
+  const STATE = {asking: "وافق على المايك عشان أسمعك", connecting: "بوصّلك…", listening: "سامعك، اتكلم", speaking: "بتكلم", nomic: "المايك مقفول. اكتب لي وأنا أرد عليك بصوتي"};
+  const ENDED = {bye: "نورتنا! لو احتجت حاجة تانية دوس وكلّمني.", idle: "قفلت المكالمة عشان ماسمعتش صوتك. دوس وكلّمني تاني.", time: "وقت المكالمة خلص. دوس نكمّل، أو كلّمنا على واتساب.", user: "نورتنا! لو احتجت حاجة تانية دوس وكلّمني.", hidden: "قفلت المكالمة لما سبت الصفحة. دوس نكمّل."};
+  let call = null, calling = false, off = !LIVE, lastWa = "", turn = 0;
+
+  const mode = on => { root.classList.toggle("oncall", on); bar.hidden = !on; mic.hidden = on || off; };
+  const waChip = () => { chips.textContent = ""; if (lastWa) link("ابعت الطلب على واتساب", waLink(lastWa), "wa"); };
+  const status = (name, text) => { root.dataset.live = name; you.hidden = !text; you.textContent = text || ""; };
+  const tool = (name, args) => {
+    if (name === "whatsapp_button" && args.message) { lastWa = args.message; waChip(); return "الزرار ظهر"; }
+    const a = name === "show_section" && Object.hasOwn(A, args.section) && A[args.section];
+    if (!a) return "الجزء ده مش موجود";
+    window.track("ask", args.section); fig.style.backgroundImage = sheet(a.pose); visit(a);
+    if (a.link) { waChip(); link(a.link[1], a.link[0]); }
+    return "ظهر قدام الزائر: " + a.say;
+  };
+
+  const startCall = async (useMic, first) => {
+    if (calling) return;
+    const my = ++turn; calling = true; hush(); lastWa = ""; chips.textContent = "";
+    say.textContent = useMic ? "أهلاً بيك! ثانية وأكون معاك." : "ثانية واحدة…"; fig.style.backgroundImage = sheet(3);
+    micBtn.setAttribute("aria-pressed", "false"); micBtn.lastElementChild.textContent = "اكتم المايك"; mode(true); form.hidden = useMic; micBtn.hidden = !useMic;
+    let level = 0;
+    const session = await LIVE.start({mic: useMic, first, on: {
+      state: n => { if (my !== turn) return; status(n, STATE[n]); if (n === "nomic") { form.hidden = false; micBtn.hidden = true; } if (n === "listening" || n === "speaking") window.track("ask", "live"); talking = n === "speaking"; },
+      text: t => { if (my === turn) { say.textContent = t; say.scrollTop = say.scrollHeight; } },
+      level: v => { if (my !== turn || calm) return; level = Math.max(v, level * .7); if (talking) frame(fig, level > .11 ? 2 : level > .03 ? 1 : 0); },
+      tool,
+      end: why => {
+        if (my !== turn) return;
+        call = null; calling = false; talking = false; frame(fig, 0); status("", ""); form.hidden = false;
+        if (ENDED[why]) { mode(false); say.textContent = ENDED[why]; if (!lastWa) ["work", "services", "price", "contact"].forEach(c => chip(LABEL[c], () => answer(c, LABEL[c]))); return; }
+        if (why === "off" || why === "day" || why === "region" || why === "caller") off = true;
+        mode(false);
+        first ? answer(understand(first), first) : answer("hello");
+      }
+    }});
+    if (my !== turn || !calling) { session.end(); return; }
+    call = session; call.volume(!quiet);
+  };
+  const hangup = () => { const c = call; if (c) c.end(); };
+
   const open = () => {
     root.classList.add("open"); document.body.classList.add("g-on"); panel.hidden = false; $("#gOpen").setAttribute("aria-expanded", "true");
-    answer("hello");
-    if (matchMedia("(pointer:fine)").matches) input.focus({preventScroll: true});
+    if (off) { answer("hello"); if (matchMedia("(pointer:fine)").matches) input.focus({preventScroll: true}); }
+    else { startCall(true); $("#gEnd").focus({preventScroll: true}); }
   };
-  const close = () => { hush(); stopMic(); panel.hidden = true; root.classList.remove("open"); root.classList.add("quiet"); document.body.classList.remove("g-on"); const o = $("#gOpen"); o.setAttribute("aria-expanded", "false"); o.focus({preventScroll: true}); };
+  const close = () => { turn++; const c = call; call = null; calling = false; if (c) c.end(); hush(); status("", ""); mode(false); form.hidden = false; panel.hidden = true; root.classList.remove("open"); root.classList.add("quiet"); document.body.classList.remove("g-on"); const o = $("#gOpen"); o.setAttribute("aria-expanded", "false"); o.focus({preventScroll: true}); };
   $("#gOpen").onclick = open; $("#gClose").onclick = close;
+  mic.onclick = () => startCall(true); $("#gEnd").onclick = () => call ? hangup() : close();
+  micBtn.onclick = () => { if (!call) return; const muted = micBtn.getAttribute("aria-pressed") !== "true"; micBtn.setAttribute("aria-pressed", String(muted)); micBtn.lastElementChild.textContent = muted ? "افتح المايك" : "اكتم المايك"; call.mic(!muted); };
   panel.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-  $("#gForm").onsubmit = e => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ""; if (!matchMedia("(pointer:fine)").matches) input.blur(); answer(understand(t), t); };
+  form.onsubmit = e => {
+    e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ""; if (!matchMedia("(pointer:fine)").matches) input.blur();
+    if (call) { call.text(t); return; }
+    off ? answer(understand(t), t) : startCall(false, t);
+  };
   const drawMute = () => { mute.querySelector("use").setAttribute("href", quiet ? "#i-mute" : "#i-sound"); mute.setAttribute("aria-pressed", String(!quiet)); };
-  mute.onclick = () => { quiet = !quiet; try { localStorage.engazQuiet = quiet ? "1" : ""; } catch (e) {} drawMute(); if (quiet) hush(); };
-  mute.hidden = !Object.keys(VOICE).length; drawMute();
+  mute.onclick = () => { quiet = !quiet; try { localStorage.engazQuiet = quiet ? "1" : ""; } catch (e) {} drawMute(); if (call) call.volume(!quiet); else if (quiet) hush(); };
+  drawMute(); mode(false);
 
   /* الفقاعة بتختفي بعد شوية عشان ماتغطيش الموقع */
   setTimeout(() => root.classList.add("quiet"), 9000);
-
-  /* ---------- الكلام بالصوت (كروم وسفاري) ---------- */
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let rec = null;
-  function stopMic() { if (rec) { rec.abort(); rec = null; } mic.classList.remove("on"); input.placeholder = "اكتب عايز إيه…"; }
-  if (SR) {
-    mic.hidden = false; input.placeholder = "اكتب عايز إيه…";
-    mic.onclick = () => {
-      if (rec) return stopMic();
-      hush(); rec = new SR(); rec.lang = "ar-EG"; rec.interimResults = true;
-      mic.classList.add("on"); input.placeholder = "سامعك، اتكلم…";
-      rec.onresult = e => { const r = e.results[e.results.length - 1], t = r[0].transcript.trim(); input.value = t; if (r.isFinal && t) { input.value = ""; stopMic(); answer(understand(t), t); } };
-      rec.onerror = e => { stopMic(); if (e.error === "aborted") return; say.textContent = e.error === "not-allowed" || e.error === "service-not-allowed" ? "المتصفح مش سامح بالمايك. اكتب لي هنا وأنا أرد عليك." : "ماسمعتش كويس. جرّب تاني، أو اكتب لي هنا."; };
-      rec.onend = () => { if (rec) stopMic(); };
-      rec.start();
-    };
-  }
   window.engazGuide = {understand, answers: A};
 })();
