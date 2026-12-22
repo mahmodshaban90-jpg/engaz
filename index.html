@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>إنجاز للدعاية والإعلان | لكل لحظة إنجاز، سوهاج</title>
-<meta name="description" content="إنجاز للدعاية والإعلان في سوهاج: بنر ويفط المناقشات، أغلفة الترقيات، تيشرتات وكرنيهات وميداليات الأكاديميات، ودروع وفعاليات المؤسسات. اطلب بنر مناقشتك أونلاين وشوفه قدامك وانت بتكتب.">
+<meta name="description" content="إنجاز للدعاية والإعلان في سوهاج: بنر ويفط المناقشات، أغلفة الترقيات، تيشرتات وكرنيهات وميداليات الأكاديميات، ودروع وفعاليات المؤسسات. اكتب بيانات بنر مناقشتك وشوفه قدامك وانت بتكتب.">
 <meta name="keywords" content="بنر مناقشة سوهاج, يفط مناقشة, طباعة تيشرتات سوهاج, دروع تكريم سوهاج, كرنيهات أكاديمية, دعاية وإعلان سوهاج">
 <meta property="og:title" content="إنجاز للدعاية والإعلان، لكل لحظة إنجاز">
 <meta property="og:description" content="تصميم وطباعة المناقشات والترقيات، تيشرتات وكرنيهات الأكاديميات، ودروع وفعاليات المؤسسات في سوهاج.">
@@ -492,6 +492,101 @@ footer .slogan{font-family:"Amiri",serif;font-size:1.6rem;color:var(--gold-2);ma
 .toast.show{transform:translate(-50%,0);visibility:visible}
 .toast .ico{color:var(--gold-2)}
 
+/* ===== services ===== */
+.svs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:1080px){.svs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.svs{gap:12px}}
+.sv{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.sv:hover{border-color:var(--gold-2)}
+.sv-img{aspect-ratio:4/3;overflow:hidden;background:var(--navy)}
+.sv-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.sv-img.logo-bg{background:#fff}.sv-img.logo-bg img{object-fit:contain}
+.sv:hover .sv-img img{transform:scale(1.05)}
+.sv-tx{padding:20px;display:flex;flex-direction:column;flex:1}
+.sv h3{font-size:1.12rem;color:var(--ink);margin-bottom:6px}
+.sv p{font-size:.93rem;color:var(--muted);line-height:1.65;flex:1}
+.sv .go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:4px 0;font-family:var(--f-head);font-weight:700;font-size:.92rem;color:var(--ink)}
+.sv .go .ico{color:var(--gold)}
+@media (max-width:520px){.sv-tx{padding:14px}.sv h3{font-size:1rem}.sv p{font-size:.85rem}}
+
+/* designs in the gallery are shown whole, on their own background colour */
+.it.ds{background:var(--bg)}
+.it.ds img{object-fit:contain;padding:10px 10px 54px}
+.it.ds .cap{background:var(--ink);padding:8px 14px}
+.it.ds:hover .cap{padding-bottom:8px}
+.it.ds .cap b,.it.ds .cap span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it.ds .cap b{font-size:.9rem;line-height:1.5}.it.ds .cap span{font-size:.76rem;display:block!important;line-height:1.4}
+.it.ds .badge{display:none}
+.it.off{display:none}
+.more-btn{display:flex;margin:28px auto 0}
+.more-btn[hidden]{display:none}
+@media (max-width:460px){.gal{grid-auto-rows:170px}}
+
+/* videos */
+.vids-head{margin-top:64px;scroll-margin-top:96px}
+.vids-head h3{font-size:1.5rem;color:var(--ink)}
+.vids-head p{color:var(--muted)}
+.vids{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:20px}
+@media (max-width:980px){.vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 12px}.vid{flex:0 0 46%;scroll-snap-align:center}}
+@media (min-width:600px) and (max-width:980px){.vid{flex-basis:28%}}
+.vid{position:relative;aspect-ratio:9/16;border:0;padding:0;border-radius:var(--r-sm);overflow:hidden;cursor:pointer;background:var(--navy);text-align:start}
+.vid img{width:100%;height:100%;object-fit:cover}
+.vid .play{position:absolute;inset-inline-start:12px;bottom:84px;width:44px;height:44px;border-radius:50%;background:rgba(10,20,38,.72);display:grid;place-items:center;transition:background .3s,transform .3s var(--ease)}
+.vid:hover .play{background:var(--gold);transform:scale(1.08)}
+.vid .play svg{width:22px;height:22px;fill:#fff}
+.vid .cap{position:absolute;inset:auto 0 0;padding:36px 12px 12px;color:#fff;background:linear-gradient(to top,rgba(10,20,38,.94) 45%,transparent)}
+.vid .cap b{display:block;font-family:var(--f-head);font-size:.95rem;line-height:1.4}
+.vid .cap span{font-size:.78rem;color:#d4dbea;line-height:1.4;display:block}
+.vid:focus-visible,.vids:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+.lb video{max-height:82vh;max-width:100%;margin:auto;border-radius:14px;display:block}
+
+/* ===== mascot guide ===== */
+.guide{position:fixed;left:18px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:75;padding:0;direction:rtl}
+.g-fig{background-repeat:no-repeat;background-size:400% 100%;background-position:0 0}
+.g-open{display:flex;flex-direction:row;align-items:flex-end;gap:2px;background:none;border:0;padding:0;cursor:pointer}
+.g-open .g-fig{order:2;width:82px;height:142px;filter:drop-shadow(0 8px 14px rgba(10,20,38,.35));transition:transform .4s var(--ease);transform-origin:50% 100%}
+.g-open:hover .g-fig{transform:scale(1.06) rotate(-2deg)}
+.g-open:focus-visible{outline:3px solid var(--gold-2);outline-offset:4px;border-radius:12px}
+.guide [hidden]{display:none!important}
+.g-hi{order:1;margin-bottom:92px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 14px;font-size:.88rem;line-height:1.5;text-align:start;box-shadow:var(--sh-2);white-space:nowrap;transition:opacity .4s,transform .4s var(--ease)}
+.g-hi b{display:block;font-family:var(--f-head);color:var(--gold);font-size:.95rem}
+.guide.quiet .g-hi{opacity:0;transform:scale(.9);pointer-events:none;position:absolute}
+.guide.open .g-open{display:none}
+.g-panel{width:min(400px,calc(100vw - 24px));background:var(--paper);border-radius:22px;box-shadow:0 24px 70px rgba(10,20,38,.4);border:1px solid var(--line)}
+.g-panel[hidden]{display:none}
+.g-top{position:relative;background:var(--g-navy);color:#fff;border-radius:21px 21px 0 0;display:flex;flex-direction:row-reverse;align-items:flex-end;min-height:178px;padding:0 0 0 6px}
+.g-top .g-fig{flex:none;width:118px;height:205px;margin-top:-34px;margin-bottom:-6px;clip-path:inset(-40px 0 6px 0)}
+.g-talk{flex:1;min-width:0;align-self:center;padding:46px 18px 16px 4px}
+.g-you{font-size:.82rem;color:#b9c4dc;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-say{font-size:1rem;line-height:1.7;font-weight:500}
+.g-ctl{position:absolute;top:8px;right:10px;display:flex;gap:6px}
+.g-ctl button{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:1.05rem}
+.g-ctl button:hover{background:rgba(255,255,255,.24)}
+.g-chips{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 4px;scrollbar-width:none}
+.g-chips::-webkit-scrollbar{display:none}
+.g-chips>*{flex:none;border:1.5px solid var(--line);background:var(--ivory);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.g-chips>*:hover{border-color:var(--gold-2)}
+.g-chips .wa{background:var(--wa-d);border-color:var(--wa-d);color:#fff}
+.g-form{display:flex;gap:8px;padding:10px 14px 14px}
+.g-form input{flex:1;min-width:0;padding:11px 14px;border-radius:999px;font-size:1rem}
+.g-form button{flex:none;width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;font-size:1.2rem}
+.g-send{background:var(--ink);color:#fff}
+.g-mic{background:var(--gold-soft);color:var(--gold)}
+.g-mic.on{background:var(--gold);color:#fff}
+.g-panel button:focus-visible,.g-chips a:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+.spot{animation:spot 1.8s var(--ease)}
+@keyframes spot{0%,100%{box-shadow:inset 0 0 0 0 rgba(245,135,31,0)}30%{box-shadow:inset 0 0 0 6px rgba(245,135,31,.75)}}
+@media (max-width:640px){
+  .guide{left:12px}
+  .guide.open{left:0;right:0;bottom:0}
+  .guide.open .g-panel{width:100%;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  .g-open .g-fig{width:66px;height:115px}.g-hi{margin-bottom:72px}
+  .g-top{min-height:150px}.g-top .g-fig{width:98px;height:170px;margin-top:-26px}
+  .g-talk{padding-top:44px}.g-say{font-size:.95rem}
+  body.g-on .fab{display:none}
+}
+section[id]{scroll-margin-top:56px}.filters{scroll-margin-top:92px}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -534,10 +629,13 @@ footer .slogan{font-family:"Amiri",serif;font-size:1.6rem;color:var(--gold-2);ma
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.53 2.3a.53.53 0 0 1 .94 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.9l5.16-.76a2.12 2.12 0 0 0 1.6-1.16z"/></symbol>
     <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></symbol>
     <symbol id="i-medal" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><circle cx="12" cy="17" r="5"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
   </defs>
 </svg>
 
-<div class="topbar">✦ جديد: <b>اطلب بنر مناقشتك أونلاين وشوفه قدامك وانت بتكتب</b> · <a href="#order">جرّب دلوقتي</a></div>
+<div class="topbar">✦ جديد: <b>اكتب بيانات بنر مناقشتك وشوفه قدامك وانت بتكتب</b> · <a href="#order">جرّب دلوقتي</a></div>
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -675,40 +773,160 @@ footer .slogan{font-family:"Amiri",serif;font-size:1.6rem;color:var(--gold-2);ma
   </div>
 </section>
 
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="kicker">وكمان بنعمل</span>
+      <h2 class="h2">خدمات تكمّل <em>مناسبتك</em></h2>
+      <p class="lead">لو محتاج حاجة من دول لوحدها، أو كلها مع بعض بشكل واحد، ابعت لنا الفكرة.</p>
+    </div>
+    <div class="svs">
+      <article class="sv rv"><div class="sv-img logo-bg"><img src="assets/work/d1566-s.webp" alt="هوية الفعالية كاملة" loading="lazy"></div><div class="sv-tx"><h3>هوية الفعالية كاملة</h3><p>شعار للمناسبة، وعلى أساسه البنر والدعوة والدرع والشهادة بنفس الروح.</p><a class="go" href="https://wa.me/201150945139?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%87%D9%88%D9%8A%D8%A9%20%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A9%20%D9%83%D8%A7%D9%85%D9%84%D8%A9" target="_blank" rel="noopener">اسأل عنها <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="sv rv"><div class="sv-img logo-bg" style="background:#dbe7f3"><img src="assets/work/d1725-s.webp" alt="لوجوهات وشعارات" loading="lazy"></div><div class="sv-tx"><h3>لوجوهات وشعارات</h3><p>للكليات والمؤتمرات والدفعات والفرق والأكاديميات.</p><a class="go" href="https://wa.me/201150945139?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%84%D9%88%D8%AC%D9%88" target="_blank" rel="noopener">اسأل عنها <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="sv rv"><div class="sv-img"><img src="assets/work/iftar-gate-s.webp" alt="بوابات وستاندات" loading="lazy"></div><div class="sv-tx"><h3>بوابات وستاندات</h3><p>مدخل الفعالية، أعمدة، رول أب، وستاندات ترحيب.</p><a class="go" href="https://wa.me/201150945139?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%A3%D9%88%20%D8%B3%D8%AA%D8%A7%D9%86%D8%AF" target="_blank" rel="noopener">اسأل عنها <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="sv rv"><div class="sv-img"><img src="assets/work/d1514-s.webp" alt="لوحات إرشادية وسلامة" loading="lazy"></div><div class="sv-tx"><h3>لوحات إرشادية وسلامة</h3><p>مخارج الطوارئ، طفايات الحريق، خرايط المباني، وبطاقات الأجهزة.</p><a class="go" href="https://wa.me/201150945139?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%84%D9%88%D8%AD%D8%A7%D8%AA%20%D8%A5%D8%B1%D8%B4%D8%A7%D8%AF%D9%8A%D8%A9" target="_blank" rel="noopener">اسأل عنها <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="sv rv"><div class="sv-img"><img src="assets/work/d1100-s.webp" alt="فينيل حوائط وشبابيك" loading="lazy"></div><div class="sv-tx"><h3>فينيل حوائط وشبابيك</h3><p>تصميم على مقاس الحيطة أو الزجاج، للمكاتب والكليات والعيادات.</p><a class="go" href="https://wa.me/201150945139?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%81%D9%8A%D9%86%D9%8A%D9%84%20%D8%AD%D9%88%D8%A7%D8%A6%D8%B7%20%D8%A3%D9%88%20%D8%B4%D8%A8%D8%A7%D8%A8%D9%8A%D9%83" target="_blank" rel="noopener">اسأل عنها <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="sv rv"><div class="sv-img"><img src="assets/work/d1605-s.webp" alt="كتب ومذكرات وأغلفة" loading="lazy"></div><div class="sv-tx"><h3>كتب ومذكرات وأغلفة</h3><p>كتابة وتنسيق المذكرة من خط الإيد، وتصميم الغلاف والطباعة.</p><a class="go" href="https://wa.me/201150945139?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A3%D9%88%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9" target="_blank" rel="noopener">اسأل عنها <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="sv rv"><div class="sv-img"><img src="assets/video/powerpoint.webp" alt="عروض باور بوينت" loading="lazy"></div><div class="sv-tx"><h3>عروض باور بوينت</h3><p>للمناقشات والمحاضرات والندوات، بتصميم على موضوعك.</p><a class="go" href="https://wa.me/201150945139?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D8%A8%D8%A7%D9%88%D8%B1%20%D8%A8%D9%88%D9%8A%D9%86%D8%AA" target="_blank" rel="noopener">اسأل عنها <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="sv rv"><div class="sv-img"><img src="assets/work/d1406-s.webp" alt="دعوات وفيديوهات تهنئة" loading="lazy"></div><div class="sv-tx"><h3>دعوات وفيديوهات تهنئة</h3><p>دعوة مطبوعة أو للواتساب، وفيديو قصير للتخرج أو الترقية.</p><a class="go" href="https://wa.me/201150945139?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%AF%D8%B9%D9%88%D8%A9%20%D8%A3%D9%88%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%AA%D9%87%D9%86%D8%A6%D8%A9" target="_blank" rel="noopener">اسأل عنها <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+    </div>
+  </div>
+</section>
+
 <!-- ================= WORK ================= -->
 <section id="work">
   <div class="wrap">
     <div class="work-head">
       <div class="head rv">
         <span class="kicker">شغلنا</span>
-        <h2 class="h2">من شغلنا <em>الأخير</em></h2>
-        <p class="lead">صور حقيقية من شغل اتسلّم لأصحابه في سوهاج. دوس على أي صورة تكبّرها.</p>
+        <h2 class="h2">شغل عملناه <em>قبل كده</em></h2>
+        <p class="lead">صور حقيقية من شغل اتسلّم، ومعاها التصميمات نفسها. اختار النوع، ودوس على أي صورة تكبّرها.</p>
       </div>
       <div class="filters rv" id="filters">
         <span class="pill-bg"></span>
         <button class="on" data-f="all">الكل</button>
-        <button data-f="p">دروع وجوايز</button>
+        <button data-f="r">صور حقيقية</button>
+        <button data-f="p">دروع وميداليات</button>
+        <button data-f="b">بنرات</button>
+        <button data-f="c">شهادات</button>
+        <button data-f="l">لوجوهات</button>
+        <button data-f="i">دعوات وأغلفة</button>
+        <button data-f="s">ستاندات وبوابات</button>
+        <button data-f="y">لوحات ويفط</button>
         <button data-f="e">فعاليات</button>
-        <button data-f="b">بنرات ويفط</button>
       </div>
     </div>
     <div class="gal" id="gal">
-      <figure class="it big rv" data-c="p" data-full="assets/work/awards-group.webp" tabindex="0"><img src="assets/work/awards-group-s.webp" alt="جوايز أوسكار للمهرجان الكشفي، مجموعة جوايز بالطباعة" loading="lazy"><span class="badge">دروع وجوايز</span><figcaption class="cap"><b>جوايز أوسكار للمهرجان الكشفي</b><span>مجموعة جوايز بالطباعة</span></figcaption></figure>
-      <figure class="it tall rv" data-c="p" data-full="assets/work/award-oscar.webp" tabindex="0"><img src="assets/work/award-oscar-s.webp" alt="جايزة أوسكار، تكريم المهرجان الكشفي" loading="lazy"><span class="badge">دروع وجوايز</span><figcaption class="cap"><b>جايزة أوسكار</b><span>تكريم المهرجان الكشفي</span></figcaption></figure>
-      <figure class="it  rv" data-c="e" data-full="assets/work/scout-stage.webp" tabindex="0"><img src="assets/work/scout-stage-s.webp" alt="خلفية مسرح المهرجان، المهرجان الكشفي والإرشادي التاسع" loading="lazy"><span class="badge">فعاليات</span><figcaption class="cap"><b>خلفية مسرح المهرجان</b><span>المهرجان الكشفي والإرشادي التاسع</span></figcaption></figure>
-      <figure class="it wide rv" data-c="b" data-full="assets/work/iftar-banner.webp" tabindex="0"><img src="assets/work/iftar-banner-s.webp" alt="بنر إفطار رمضان 2026، رعاية الشباب بجامعة سوهاج" loading="lazy"><span class="badge">بنرات ويفط</span><figcaption class="cap"><b>بنر إفطار رمضان 2026</b><span>رعاية الشباب بجامعة سوهاج</span></figcaption></figure>
-      <figure class="it wide rv" data-c="p" data-full="assets/work/velvet-group.webp" tabindex="0"><img src="assets/work/velvet-group-s.webp" alt="دروع قطيفة، مجموعة دروع تكريم" loading="lazy"><span class="badge">دروع وجوايز</span><figcaption class="cap"><b>دروع قطيفة</b><span>مجموعة دروع تكريم</span></figcaption></figure>
-      <figure class="it tall rv" data-c="b" data-full="assets/work/iftar-rollup.webp" tabindex="0"><img src="assets/work/iftar-rollup-s.webp" alt="رول أب الفعالية، إفطار رمضان 2026" loading="lazy"><span class="badge">بنرات ويفط</span><figcaption class="cap"><b>رول أب الفعالية</b><span>إفطار رمضان 2026</span></figcaption></figure>
-      <figure class="it  rv" data-c="e" data-full="assets/work/scout-honor.webp" tabindex="0"><img src="assets/work/scout-honor-s.webp" alt="تكريمات المهرجان، دروع وشهادات للمكرَّمين" loading="lazy"><span class="badge">فعاليات</span><figcaption class="cap"><b>تكريمات المهرجان</b><span>دروع وشهادات للمكرَّمين</span></figcaption></figure>
-      <figure class="it  rv" data-c="p" data-full="assets/work/frame-college.webp" tabindex="0"><img src="assets/work/frame-college-s.webp" alt="برواز تكريم، تكريم كلية" loading="lazy"><span class="badge">دروع وجوايز</span><figcaption class="cap"><b>برواز تكريم</b><span>تكريم كلية</span></figcaption></figure>
-      <figure class="it wide rv" data-c="e" data-full="assets/work/iftar-stage.webp" tabindex="0"><img src="assets/work/iftar-stage-s.webp" alt="منصة إفطار رمضان، خلفية وبنرات المنصة" loading="lazy"><span class="badge">فعاليات</span><figcaption class="cap"><b>منصة إفطار رمضان</b><span>خلفية وبنرات المنصة</span></figcaption></figure>
-      <figure class="it  rv" data-c="p" data-full="assets/work/velvet-shield.webp" tabindex="0"><img src="assets/work/velvet-shield-s.webp" alt="درع قطيفة، درع تكريم المهرجان الكشفي" loading="lazy"><span class="badge">دروع وجوايز</span><figcaption class="cap"><b>درع قطيفة</b><span>درع تكريم المهرجان الكشفي</span></figcaption></figure>
-      <figure class="it tall rv" data-c="b" data-full="assets/work/iftar-building.webp" tabindex="0"><img src="assets/work/iftar-building-s.webp" alt="يفط مباني، بنرات طولية على واجهة المبنى" loading="lazy"><span class="badge">بنرات ويفط</span><figcaption class="cap"><b>يفط مباني</b><span>بنرات طولية على واجهة المبنى</span></figcaption></figure>
-      <figure class="it  rv" data-c="p" data-full="assets/work/acrylic-desk.webp" tabindex="0"><img src="assets/work/acrylic-desk-s.webp" alt="برواز أكريليك مكتب، الاسم واللقب على المكتب" loading="lazy"><span class="badge">دروع وجوايز</span><figcaption class="cap"><b>برواز أكريليك مكتب</b><span>الاسم واللقب على المكتب</span></figcaption></figure>
-      <figure class="it wide rv" data-c="b" data-full="assets/work/iftar-gate.webp" tabindex="0"><img src="assets/work/iftar-gate-s.webp" alt="بوابة الفعالية، إفطار رمضان 2026" loading="lazy"><span class="badge">بنرات ويفط</span><figcaption class="cap"><b>بوابة الفعالية</b><span>إفطار رمضان 2026</span></figcaption></figure>
-      <figure class="it wide rv" data-c="e" data-full="assets/work/scout-awards.webp" tabindex="0"><img src="assets/work/scout-awards-s.webp" alt="طاولة الجوايز، جوايز ودروع المهرجان" loading="lazy"><span class="badge">فعاليات</span><figcaption class="cap"><b>طاولة الجوايز</b><span>جوايز ودروع المهرجان</span></figcaption></figure>
-      <figure class="it  rv" data-c="p" data-full="assets/work/thanks-shield.webp" tabindex="0"><img src="assets/work/thanks-shield-s.webp" alt="درع شكر وتقدير، قطيفة بالطباعة" loading="lazy"><span class="badge">دروع وجوايز</span><figcaption class="cap"><b>درع شكر وتقدير</b><span>قطيفة بالطباعة</span></figcaption></figure>
-      <figure class="it wide rv" data-c="e" data-full="assets/work/iftar-crowd.webp" tabindex="0"><img src="assets/work/iftar-crowd-s.webp" alt="إفطار رمضان 2026، تجهيز فعالية كاملة" loading="lazy"><span class="badge">فعاليات</span><figcaption class="cap"><b>إفطار رمضان 2026</b><span>تجهيز فعالية كاملة</span></figcaption></figure>
+      <figure class="it big rv" data-c="p" data-r data-full="assets/work/awards-group.webp" tabindex="0"><img src="assets/work/awards-group-s.webp" alt="جوايز أوسكار للمهرجان الكشفي، مجموعة جوايز بالطباعة" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>جوايز أوسكار للمهرجان الكشفي</b><span>مجموعة جوايز بالطباعة</span></figcaption></figure>
+      <figure class="it ds rv" data-c="p" data-full="assets/work/d1577.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d1577-s.webp" alt="كلية الآداب، درع اليوبيل الذهبي" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>كلية الآداب</b><span>درع اليوبيل الذهبي</span></figcaption></figure>
+      <figure class="it rv" data-c="c" data-r data-full="assets/work/folder-thanks.webp" tabindex="0"><img src="assets/work/folder-thanks-s.webp" alt="فولدر شكر وتقدير، بصمة دهبي، كلية الطب الدفعة 30" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>فولدر شكر وتقدير</b><span>بصمة دهبي، كلية الطب الدفعة 30</span></figcaption></figure>
+      <figure class="it ds wide rv" data-c="b" data-full="assets/work/d336.webp" tabindex="0" style="--bg:#ff311c"><img src="assets/work/d336-s.webp" alt="نصر أكتوبر 52، خط النهاية · 2025" loading="lazy"><span class="badge">بنرات</span><figcaption class="cap"><b>نصر أكتوبر 52</b><span>خط النهاية · 2025</span></figcaption></figure>
+      <figure class="it ds rv" data-c="l" data-full="assets/work/d1725.webp" tabindex="0" style="--bg:#e4eef7"><img src="assets/work/d1725-s.webp" alt="كلية طب الأسنان، شعار المؤتمر الثاني · 2026" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>كلية طب الأسنان</b><span>شعار المؤتمر الثاني · 2026</span></figcaption></figure>
+      <figure class="it tall rv" data-c="p" data-r data-full="assets/work/shields-asmar7.webp" tabindex="0"><img src="assets/work/shields-asmar7-s.webp" alt="دروع مهرجان الأسمار السابع، المراكز الأولى · 2026" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>دروع مهرجان الأسمار السابع</b><span>المراكز الأولى · 2026</span></figcaption></figure>
+      <figure class="it ds rv" data-c="c" data-full="assets/work/d1294.webp" tabindex="0" style="--bg:#efb8d4"><img src="assets/work/d1294-s.webp" alt="كلية الحقوق، شهادة ورشة فنية · 2024" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>كلية الحقوق</b><span>شهادة ورشة فنية · 2024</span></figcaption></figure>
+      <figure class="it wide rv" data-c="b" data-r data-full="assets/work/iftar-banner.webp" tabindex="0"><img src="assets/work/iftar-banner-s.webp" alt="بنر إفطار رمضان 2026، رعاية الشباب بجامعة سوهاج" loading="lazy"><span class="badge">بنرات</span><figcaption class="cap"><b>بنر إفطار رمضان 2026</b><span>رعاية الشباب بجامعة سوهاج</span></figcaption></figure>
+      <figure class="it ds rv" data-c="l" data-full="assets/work/d43.webp" tabindex="0" style="--bg:#b0c995"><img src="assets/work/d43-s.webp" alt="المهرجان الكشفي التاسع، الشعار" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>المهرجان الكشفي التاسع</b><span>الشعار</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="i" data-full="assets/work/d1576.webp" tabindex="0" style="--bg:#3e362c"><img src="assets/work/d1576-s.webp" alt="كلية الآداب، غلاف برنامج اليوبيل" loading="lazy"><span class="badge">دعوات وأغلفة</span><figcaption class="cap"><b>كلية الآداب</b><span>غلاف برنامج اليوبيل</span></figcaption></figure>
+      <figure class="it rv" data-c="p" data-r data-full="assets/work/box-red.webp" tabindex="0"><img src="assets/work/box-red-s.webp" alt="دروع في علب خشب، تكريم جمعية أهلية" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>دروع في علب خشب</b><span>تكريم جمعية أهلية</span></figcaption></figure>
+      <figure class="it ds wide rv" data-c="b" data-full="assets/work/d288.webp" tabindex="0" style="--bg:#cddbdf"><img src="assets/work/d288-s.webp" alt="ماراثون بداية، بنر · 2024" loading="lazy"><span class="badge">بنرات</span><figcaption class="cap"><b>ماراثون بداية</b><span>بنر · 2024</span></figcaption></figure>
+      <figure class="it ds rv" data-c="c" data-full="assets/work/d1697.webp" tabindex="0" style="--bg:#707588"><img src="assets/work/d1697-s.webp" alt="كلية طب الأسنان، شهادة المؤتمر · 2026" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>كلية طب الأسنان</b><span>شهادة المؤتمر · 2026</span></figcaption></figure>
+      <figure class="it rv" data-c="e" data-r data-full="assets/work/scout-stage.webp" tabindex="0"><img src="assets/work/scout-stage-s.webp" alt="خلفية مسرح المهرجان، المهرجان الكشفي والإرشادي التاسع" loading="lazy"><span class="badge">فعاليات</span><figcaption class="cap"><b>خلفية مسرح المهرجان</b><span>المهرجان الكشفي والإرشادي التاسع</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="s" data-full="assets/work/d34.webp" tabindex="0" style="--bg:#cfa251"><img src="assets/work/d34-s.webp" alt="رمضان 2026، ستاند تهنئة · 2026" loading="lazy"><span class="badge">ستاندات وبوابات</span><figcaption class="cap"><b>رمضان 2026</b><span>ستاند تهنئة · 2026</span></figcaption></figure>
+      <figure class="it wide rv" data-c="p" data-r data-full="assets/work/velvet-group.webp" tabindex="0"><img src="assets/work/velvet-group-s.webp" alt="دروع قطيفة، مجموعة دروع تكريم" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>دروع قطيفة</b><span>مجموعة دروع تكريم</span></figcaption></figure>
+      <figure class="it ds rv" data-c="l" data-full="assets/work/d1417.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d1417-s.webp" alt="كلية الطب، شعار الدفعة 30 · 2026" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>كلية الطب</b><span>شعار الدفعة 30 · 2026</span></figcaption></figure>
+      <figure class="it tall rv" data-c="p" data-r data-full="assets/work/medals-wood.webp" tabindex="0"><img src="assets/work/medals-wood-s.webp" alt="ميداليات خشب، أكاديمية كورة" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>ميداليات خشب</b><span>أكاديمية كورة</span></figcaption></figure>
+      <figure class="it ds rv" data-c="b" data-full="assets/work/d506.webp" tabindex="0" style="--bg:#020d12"><img src="assets/work/d506-s.webp" alt="دوري الشطرنج، بوستر · 2025" loading="lazy"><span class="badge">بنرات</span><figcaption class="cap"><b>دوري الشطرنج</b><span>بوستر · 2025</span></figcaption></figure>
+      <figure class="it wide rv" data-c="s" data-r data-full="assets/work/iftar-gate.webp" tabindex="0"><img src="assets/work/iftar-gate-s.webp" alt="بوابة الفعالية، إفطار رمضان 2026" loading="lazy"><span class="badge">ستاندات وبوابات</span><figcaption class="cap"><b>بوابة الفعالية</b><span>إفطار رمضان 2026</span></figcaption></figure>
+      <figure class="it ds rv" data-c="l" data-full="assets/work/d52.webp" tabindex="0" style="--bg:#909f62"><img src="assets/work/d52-s.webp" alt="المهرجان الكشفي التاسع، لوحة شعارات الكليات · 2026" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>المهرجان الكشفي التاسع</b><span>لوحة شعارات الكليات · 2026</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="p" data-full="assets/work/d164.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d164-s.webp" alt="مهرجان الأسمار الثالث، درع · 2022" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>مهرجان الأسمار الثالث</b><span>درع · 2022</span></figcaption></figure>
+      <figure class="it rv" data-c="p" data-r data-full="assets/work/box-navy.webp" tabindex="0"><img src="assets/work/box-navy-s.webp" alt="دروع تكريم الباحثين، في علب قطيفة" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>دروع تكريم الباحثين</b><span>في علب قطيفة</span></figcaption></figure>
+      <figure class="it ds rv" data-c="c" data-full="assets/work/d124.webp" tabindex="0" style="--bg:#d5d1d0"><img src="assets/work/d124-s.webp" alt="مهرجان الأسمار الثاني، شهادة · 2021" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>مهرجان الأسمار الثاني</b><span>شهادة · 2021</span></figcaption></figure>
+      <figure class="it ds wide rv" data-c="y" data-full="assets/work/d334.webp" tabindex="0" style="--bg:#ded2c6"><img src="assets/work/d334-s.webp" alt="نصر أكتوبر 52، خط سير الماراثون · 2025" loading="lazy"><span class="badge">لوحات ويفط</span><figcaption class="cap"><b>نصر أكتوبر 52</b><span>خط سير الماراثون · 2025</span></figcaption></figure>
+      <figure class="it ds wide rv" data-c="i" data-full="assets/work/d144.webp" tabindex="0" style="--bg:#14191e"><img src="assets/work/d144-s.webp" alt="المهرجان الكشفي السابع، غلاف دعوة" loading="lazy"><span class="badge">دعوات وأغلفة</span><figcaption class="cap"><b>المهرجان الكشفي السابع</b><span>غلاف دعوة</span></figcaption></figure>
+      <figure class="it ds rv" data-c="b" data-full="assets/work/d89.webp" tabindex="0" style="--bg:#e0e5ed"><img src="assets/work/d89-s.webp" alt="نصر أكتوبر 50، لوحة مربعة · 2023" loading="lazy"><span class="badge">بنرات</span><figcaption class="cap"><b>نصر أكتوبر 50</b><span>لوحة مربعة · 2023</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="s" data-full="assets/work/d299.webp" tabindex="0" style="--bg:#dbf6f8"><img src="assets/work/d299-s.webp" alt="BE FIT 2، ستاند" loading="lazy"><span class="badge">ستاندات وبوابات</span><figcaption class="cap"><b>BE FIT 2</b><span>ستاند</span></figcaption></figure>
+      <figure class="it ds wide rv" data-c="l" data-full="assets/work/d295.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d295-s.webp" alt="BE FIT 2، اللوجو" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>BE FIT 2</b><span>اللوجو</span></figcaption></figure>
+      <figure class="it rv" data-c="e" data-r data-full="assets/work/scout-honor.webp" tabindex="0"><img src="assets/work/scout-honor-s.webp" alt="تكريمات المهرجان، دروع وشهادات للمكرَّمين" loading="lazy"><span class="badge">فعاليات</span><figcaption class="cap"><b>تكريمات المهرجان</b><span>دروع وشهادات للمكرَّمين</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="p" data-full="assets/work/d179.webp" tabindex="0" style="--bg:#030505"><img src="assets/work/d179-s.webp" alt="الرسم على الحوائط، درع · 2024" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>الرسم على الحوائط</b><span>درع · 2024</span></figcaption></figure>
+      <figure class="it ds rv" data-c="c" data-full="assets/work/d165.webp" tabindex="0" style="--bg:#e8e5dd"><img src="assets/work/d165-s.webp" alt="مهرجان الأسمار الثالث، شهادة · 2022" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>مهرجان الأسمار الثالث</b><span>شهادة · 2022</span></figcaption></figure>
+      <figure class="it ds wide rv" data-c="y" data-full="assets/work/d289.webp" tabindex="0" style="--bg:#dfd0c3"><img src="assets/work/d289-s.webp" alt="ماراثون بداية، خط السير" loading="lazy"><span class="badge">لوحات ويفط</span><figcaption class="cap"><b>ماراثون بداية</b><span>خط السير</span></figcaption></figure>
+      <figure class="it wide rv" data-c="p" data-r data-full="assets/work/shields-row.webp" tabindex="0"><img src="assets/work/shields-row-s.webp" alt="دفعة دروع جاهزة للتسليم، الملتقى الثقافي الفكري" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>دفعة دروع جاهزة للتسليم</b><span>الملتقى الثقافي الفكري</span></figcaption></figure>
+      <figure class="it ds rv" data-c="l" data-full="assets/work/d148.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d148-s.webp" alt="ختام أنشطة الجوالة، شعار · 2023" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>ختام أنشطة الجوالة</b><span>شعار · 2023</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="i" data-full="assets/work/d837.webp" tabindex="0" style="--bg:#041935"><img src="assets/work/d837-s.webp" alt="دليل المراكز، غلاف كتيب" loading="lazy"><span class="badge">دعوات وأغلفة</span><figcaption class="cap"><b>دليل المراكز</b><span>غلاف كتيب</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="p" data-full="assets/work/d216.webp" tabindex="0" style="--bg:#b29fa3"><img src="assets/work/d216-s.webp" alt="مهرجان الأسمار السادس، درع · 2025" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>مهرجان الأسمار السادس</b><span>درع · 2025</span></figcaption></figure>
+      <figure class="it ds rv" data-c="y" data-full="assets/work/d1100.webp" tabindex="0" style="--bg:#8a4aaa"><img src="assets/work/d1100-s.webp" alt="كلية علوم الرياضة، فينيل حائط" loading="lazy"><span class="badge">لوحات ويفط</span><figcaption class="cap"><b>كلية علوم الرياضة</b><span>فينيل حائط</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="c" data-full="assets/work/d220.webp" tabindex="0" style="--bg:#e7decb"><img src="assets/work/d220-s.webp" alt="مهرجان الأسمار السادس، شهادة · 2025" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>مهرجان الأسمار السادس</b><span>شهادة · 2025</span></figcaption></figure>
+      <figure class="it ds wide rv" data-c="b" data-full="assets/work/d293.webp" tabindex="0" style="--bg:#22537a"><img src="assets/work/d293-s.webp" alt="BE FIT 2، بنر المهرجان الرياضي" loading="lazy"><span class="badge">بنرات</span><figcaption class="cap"><b>BE FIT 2</b><span>بنر المهرجان الرياضي</span></figcaption></figure>
+      <figure class="it wide rv" data-c="p" data-r data-full="assets/work/shields-basket.webp" tabindex="0"><img src="assets/work/shields-basket-s.webp" alt="دروع كرة السلة، تكريم منطقة سوهاج · 2026" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>دروع كرة السلة</b><span>تكريم منطقة سوهاج · 2026</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="l" data-full="assets/work/d134.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d134-s.webp" alt="المهرجان الكشفي الترويحي الأول، شعار · 2023" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>المهرجان الكشفي الترويحي الأول</b><span>شعار · 2023</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="s" data-full="assets/work/d632.webp" tabindex="0" style="--bg:#f6f0e7"><img src="assets/work/d632-s.webp" alt="عيد تحرير سيناء، ستاند" loading="lazy"><span class="badge">ستاندات وبوابات</span><figcaption class="cap"><b>عيد تحرير سيناء</b><span>ستاند</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="p" data-full="assets/work/d240.webp" tabindex="0" style="--bg:#325194"><img src="assets/work/d240-s.webp" alt="المهرجان الكشفي الثامن، درع · 2025" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>المهرجان الكشفي الثامن</b><span>درع · 2025</span></figcaption></figure>
+      <figure class="it ds rv" data-c="l" data-full="assets/work/d268.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d268-s.webp" alt="اليوم الترويحي الأول، شعار" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>اليوم الترويحي الأول</b><span>شعار</span></figcaption></figure>
+      <figure class="it ds rv" data-c="c" data-full="assets/work/d110.webp" tabindex="0" style="--bg:#fdfdf9"><img src="assets/work/d110-s.webp" alt="المهرجان الكشفي السادس، شهادة · 2021" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>المهرجان الكشفي السادس</b><span>شهادة · 2021</span></figcaption></figure>
+      <figure class="it ds wide rv" data-c="y" data-full="assets/work/d1282.webp" tabindex="0" style="--bg:#c0e7d6"><img src="assets/work/d1282-s.webp" alt="كلية الحقوق، فينيل رعاية الشباب" loading="lazy"><span class="badge">لوحات ويفط</span><figcaption class="cap"><b>كلية الحقوق</b><span>فينيل رعاية الشباب</span></figcaption></figure>
+      <figure class="it wide rv" data-c="p" data-r data-full="assets/work/shields-pharmacy.webp" tabindex="0"><img src="assets/work/shields-pharmacy-s.webp" alt="دروع شكر وتقدير، كلية الصيدلة" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>دروع شكر وتقدير</b><span>كلية الصيدلة</span></figcaption></figure>
+      <figure class="it ds wide rv" data-c="i" data-full="assets/work/d1406.webp" tabindex="0" style="--bg:#d9ede6"><img src="assets/work/d1406-s.webp" alt="كلية الطب، غلاف دعوة تخرج الدفعة 26 · 2022" loading="lazy"><span class="badge">دعوات وأغلفة</span><figcaption class="cap"><b>كلية الطب</b><span>غلاف دعوة تخرج الدفعة 26 · 2022</span></figcaption></figure>
+      <figure class="it wide rv" data-c="e" data-r data-full="assets/work/iftar-stage.webp" tabindex="0"><img src="assets/work/iftar-stage-s.webp" alt="منصة إفطار رمضان، خلفية وبنرات المنصة" loading="lazy"><span class="badge">فعاليات</span><figcaption class="cap"><b>منصة إفطار رمضان</b><span>خلفية وبنرات المنصة</span></figcaption></figure>
+      <figure class="it ds rv" data-c="p" data-full="assets/work/d38.webp" tabindex="0" style="--bg:#443445"><img src="assets/work/d38-s.webp" alt="المهرجان الكشفي التاسع، درع رياضي · 2026" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>المهرجان الكشفي التاسع</b><span>درع رياضي · 2026</span></figcaption></figure>
+      <figure class="it ds wide rv" data-c="b" data-full="assets/work/d645.webp" tabindex="0" style="--bg:#68615f"><img src="assets/work/d645-s.webp" alt="ختام الدورة الرمضانية، بنر" loading="lazy"><span class="badge">بنرات</span><figcaption class="cap"><b>ختام الدورة الرمضانية</b><span>بنر</span></figcaption></figure>
+      <figure class="it ds rv" data-c="l" data-full="assets/work/d1403.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d1403-s.webp" alt="كلية الطب، شعار الدفعة 26 · 2022" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>كلية الطب</b><span>شعار الدفعة 26 · 2022</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="y" data-full="assets/work/d1509.webp" tabindex="0" style="--bg:#f0faf9"><img src="assets/work/d1509-s.webp" alt="كلية التربية، لوحة إرشادات الزلزال" loading="lazy"><span class="badge">لوحات ويفط</span><figcaption class="cap"><b>كلية التربية</b><span>لوحة إرشادات الزلزال</span></figcaption></figure>
+      <figure class="it ds rv" data-c="c" data-full="assets/work/d839.webp" tabindex="0" style="--bg:#2a4157"><img src="assets/work/d839-s.webp" alt="المهرجان الصيفي للألعاب، شهادة · 2026" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>المهرجان الصيفي للألعاب</b><span>شهادة · 2026</span></figcaption></figure>
+      <figure class="it tall rv" data-c="p" data-r data-full="assets/work/plate-2018.webp" tabindex="0"><img src="assets/work/plate-2018-s.webp" alt="طبق تكريم في علبته، عيد العلم · 2018" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>طبق تكريم في علبته</b><span>عيد العلم · 2018</span></figcaption></figure>
+      <figure class="it ds wide rv" data-c="i" data-full="assets/work/d1094.webp" tabindex="0" style="--bg:#d7e3ec"><img src="assets/work/d1094-s.webp" alt="كلية علوم الرياضة، دعوة الملتقى الترويحي الثالث · 2026" loading="lazy"><span class="badge">دعوات وأغلفة</span><figcaption class="cap"><b>كلية علوم الرياضة</b><span>دعوة الملتقى الترويحي الثالث · 2026</span></figcaption></figure>
+      <figure class="it ds rv" data-c="l" data-full="assets/work/d1222.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d1222-s.webp" alt="كلية علوم الرياضة، شعار معسكر الكشافة" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>كلية علوم الرياضة</b><span>شعار معسكر الكشافة</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="p" data-full="assets/work/d359.webp" tabindex="0" style="--bg:#dfeae7"><img src="assets/work/d359-s.webp" alt="مهرجان فكرة ولون، درع · 2024" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>مهرجان فكرة ولون</b><span>درع · 2024</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="s" data-full="assets/work/d741.webp" tabindex="0" style="--bg:#80b650"><img src="assets/work/d741-s.webp" alt="اليوم العالمي لليوجا، ستاند · 2025" loading="lazy"><span class="badge">ستاندات وبوابات</span><figcaption class="cap"><b>اليوم العالمي لليوجا</b><span>ستاند · 2025</span></figcaption></figure>
+      <figure class="it tall rv" data-c="b" data-r data-full="assets/work/iftar-building.webp" tabindex="0"><img src="assets/work/iftar-building-s.webp" alt="يفط مباني، بنرات طولية على واجهة المبنى" loading="lazy"><span class="badge">بنرات</span><figcaption class="cap"><b>يفط مباني</b><span>بنرات طولية على واجهة المبنى</span></figcaption></figure>
+      <figure class="it tall rv" data-c="s" data-r data-full="assets/work/iftar-rollup.webp" tabindex="0"><img src="assets/work/iftar-rollup-s.webp" alt="رول أب الفعالية، إفطار رمضان 2026" loading="lazy"><span class="badge">ستاندات وبوابات</span><figcaption class="cap"><b>رول أب الفعالية</b><span>إفطار رمضان 2026</span></figcaption></figure>
+      <figure class="it tall rv" data-c="i" data-r data-full="assets/work/print-oct50.webp" tabindex="0"><img src="assets/work/print-oct50-s.webp" alt="مطبوعة احتفالات أكتوبر، اليوبيل الذهبي · 2023" loading="lazy"><span class="badge">دعوات وأغلفة</span><figcaption class="cap"><b>مطبوعة احتفالات أكتوبر</b><span>اليوبيل الذهبي · 2023</span></figcaption></figure>
+      <figure class="it tall rv" data-c="p" data-r data-full="assets/work/award-oscar.webp" tabindex="0"><img src="assets/work/award-oscar-s.webp" alt="جايزة أوسكار، تكريم المهرجان الكشفي" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>جايزة أوسكار</b><span>تكريم المهرجان الكشفي</span></figcaption></figure>
+      <figure class="it ds rv" data-c="c" data-full="assets/work/d1380.webp" tabindex="0" style="--bg:#e9ebe3"><img src="assets/work/d1380-s.webp" alt="كلية الطب، شهادة الدفعة 28 · 2024" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>كلية الطب</b><span>شهادة الدفعة 28 · 2024</span></figcaption></figure>
+      <figure class="it ds rv" data-c="y" data-full="assets/work/d1514.webp" tabindex="0" style="--bg:#d0d9d9"><img src="assets/work/d1514-s.webp" alt="كلية التربية، لوحة طفاية الحريق" loading="lazy"><span class="badge">لوحات ويفط</span><figcaption class="cap"><b>كلية التربية</b><span>لوحة طفاية الحريق</span></figcaption></figure>
+      <figure class="it ds rv" data-c="l" data-full="assets/work/d1275.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d1275-s.webp" alt="كلية علوم الرياضة، شعار الملتقى الترويحي لذوي الإعاقة" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>كلية علوم الرياضة</b><span>شعار الملتقى الترويحي لذوي الإعاقة</span></figcaption></figure>
+      <figure class="it ds rv" data-c="b" data-full="assets/work/d1089.webp" tabindex="0" style="--bg:#bdaea0"><img src="assets/work/d1089-s.webp" alt="كلية علوم الرياضة، لوحة الملتقى الترويحي الثالث" loading="lazy"><span class="badge">بنرات</span><figcaption class="cap"><b>كلية علوم الرياضة</b><span>لوحة الملتقى الترويحي الثالث</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="p" data-full="assets/work/d360.webp" tabindex="0" style="--bg:#d1c4b8"><img src="assets/work/d360-s.webp" alt="مهرجان فكرة ولون، درع 2 · 2024" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>مهرجان فكرة ولون</b><span>درع 2 · 2024</span></figcaption></figure>
+      <figure class="it wide rv" data-c="e" data-r data-full="assets/work/scout-awards.webp" tabindex="0"><img src="assets/work/scout-awards-s.webp" alt="طاولة الجوايز، جوايز ودروع المهرجان" loading="lazy"><span class="badge">فعاليات</span><figcaption class="cap"><b>طاولة الجوايز</b><span>جوايز ودروع المهرجان</span></figcaption></figure>
+      <figure class="it ds rv" data-c="i" data-full="assets/work/d1316.webp" tabindex="0" style="--bg:#b7d2d7"><img src="assets/work/d1316-s.webp" alt="كلية الحقوق، ضهر دعوة التخرج" loading="lazy"><span class="badge">دعوات وأغلفة</span><figcaption class="cap"><b>كلية الحقوق</b><span>ضهر دعوة التخرج</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="c" data-full="assets/work/d1371.webp" tabindex="0" style="--bg:#2e0d0f"><img src="assets/work/d1371-s.webp" alt="كلية الطب، شهادة تخرج الدفعة 30 · 2026" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>كلية الطب</b><span>شهادة تخرج الدفعة 30 · 2026</span></figcaption></figure>
+      <figure class="it ds rv" data-c="y" data-full="assets/work/d1517.webp" tabindex="0" style="--bg:#0c9648"><img src="assets/work/d1517-s.webp" alt="كلية التربية، يافطة مخرج الطوارئ" loading="lazy"><span class="badge">لوحات ويفط</span><figcaption class="cap"><b>كلية التربية</b><span>يافطة مخرج الطوارئ</span></figcaption></figure>
+      <figure class="it rv" data-c="p" data-r data-full="assets/work/frame-college.webp" tabindex="0"><img src="assets/work/frame-college-s.webp" alt="برواز تكريم، تكريم كلية" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>برواز تكريم</b><span>تكريم كلية</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="l" data-full="assets/work/d1276.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d1276-s.webp" alt="كلية علوم الرياضة، لوجو الكلية" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>كلية علوم الرياضة</b><span>لوجو الكلية</span></figcaption></figure>
+      <figure class="it ds rv" data-c="p" data-full="assets/work/d1395.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d1395-s.webp" alt="كلية الطب، ميدالية رعاية الشباب · 2024" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>كلية الطب</b><span>ميدالية رعاية الشباب · 2024</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="s" data-full="assets/work/d1640.webp" tabindex="0" style="--bg:#f98104"><img src="assets/work/d1640-s.webp" alt="كلية الهندسة، عمود بوابة بداية" loading="lazy"><span class="badge">ستاندات وبوابات</span><figcaption class="cap"><b>كلية الهندسة</b><span>عمود بوابة بداية</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="l" data-full="assets/work/d1544.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d1544-s.webp" alt="كلية التربية، لوجو الكلية" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>كلية التربية</b><span>لوجو الكلية</span></figcaption></figure>
+      <figure class="it ds rv" data-c="c" data-full="assets/work/d1329.webp" tabindex="0" style="--bg:#eae7d7"><img src="assets/work/d1329-s.webp" alt="كلية الحقوق، شهادة حفل الخريجين" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>كلية الحقوق</b><span>شهادة حفل الخريجين</span></figcaption></figure>
+      <figure class="it ds rv" data-c="y" data-full="assets/work/d1642.webp" tabindex="0" style="--bg:#dcc183"><img src="assets/work/d1642-s.webp" alt="كلية الهندسة، بطاقات أجهزة المعامل" loading="lazy"><span class="badge">لوحات ويفط</span><figcaption class="cap"><b>كلية الهندسة</b><span>بطاقات أجهزة المعامل</span></figcaption></figure>
+      <figure class="it ds wide rv" data-c="b" data-full="assets/work/d68.webp" tabindex="0" style="--bg:#8883d8"><img src="assets/work/d68-s.webp" alt="مراسم تحية العلم، بنر · 2021" loading="lazy"><span class="badge">بنرات</span><figcaption class="cap"><b>مراسم تحية العلم</b><span>بنر · 2021</span></figcaption></figure>
+      <figure class="it rv" data-c="p" data-r data-full="assets/work/velvet-shield.webp" tabindex="0"><img src="assets/work/velvet-shield-s.webp" alt="درع قطيفة، درع تكريم المهرجان الكشفي" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>درع قطيفة</b><span>درع تكريم المهرجان الكشفي</span></figcaption></figure>
+      <figure class="it ds rv" data-c="p" data-full="assets/work/d1396.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d1396-s.webp" alt="كلية الطب، ميدالية اتحاد الطلاب" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>كلية الطب</b><span>ميدالية اتحاد الطلاب</span></figcaption></figure>
+      <figure class="it ds rv" data-c="i" data-full="assets/work/d1545.webp" tabindex="0" style="--bg:#c9b8ac"><img src="assets/work/d1545-s.webp" alt="كلية التربية للطفولة المبكرة، غلاف لائحة · 2026" loading="lazy"><span class="badge">دعوات وأغلفة</span><figcaption class="cap"><b>كلية التربية للطفولة المبكرة</b><span>غلاف لائحة · 2026</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="l" data-full="assets/work/d1546.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d1546-s.webp" alt="كلية التربية للطفولة المبكرة، لوجو الكلية · 2026" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>كلية التربية للطفولة المبكرة</b><span>لوجو الكلية · 2026</span></figcaption></figure>
+      <figure class="it rv" data-c="p" data-r data-full="assets/work/acrylic-desk.webp" tabindex="0"><img src="assets/work/acrylic-desk-s.webp" alt="برواز أكريليك مكتب، الاسم واللقب على المكتب" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>برواز أكريليك مكتب</b><span>الاسم واللقب على المكتب</span></figcaption></figure>
+      <figure class="it ds rv" data-c="c" data-full="assets/work/d465.webp" tabindex="0" style="--bg:#d5c5bd"><img src="assets/work/d465-s.webp" alt="مهرجان فكرة ولون، شهادة · 2026" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>مهرجان فكرة ولون</b><span>شهادة · 2026</span></figcaption></figure>
+      <figure class="it ds rv" data-c="y" data-full="assets/work/d592.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d592-s.webp" alt="الدورة الرمضانية، لوحة دايرة · 2025" loading="lazy"><span class="badge">لوحات ويفط</span><figcaption class="cap"><b>الدورة الرمضانية</b><span>لوحة دايرة · 2025</span></figcaption></figure>
+      <figure class="it ds rv" data-c="p" data-full="assets/work/d1037.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d1037-s.webp" alt="ميني فوتبول لذوي الهمم، ميدالية · 2024" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>ميني فوتبول لذوي الهمم</b><span>ميدالية · 2024</span></figcaption></figure>
+      <figure class="it wide rv" data-c="e" data-r data-full="assets/work/iftar-crowd.webp" tabindex="0"><img src="assets/work/iftar-crowd-s.webp" alt="إفطار رمضان 2026، تجهيز فعالية كاملة" loading="lazy"><span class="badge">فعاليات</span><figcaption class="cap"><b>إفطار رمضان 2026</b><span>تجهيز فعالية كاملة</span></figcaption></figure>
+      <figure class="it ds rv" data-c="l" data-full="assets/work/d1566.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d1566-s.webp" alt="كلية الآداب، شعار اليوبيل الذهبي" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>كلية الآداب</b><span>شعار اليوبيل الذهبي</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="s" data-full="assets/work/d9.webp" tabindex="0" style="--bg:#d0ac59"><img src="assets/work/d9-s.webp" alt="رمضان 2026، ستاند طلاب من أجل مصر" loading="lazy"><span class="badge">ستاندات وبوابات</span><figcaption class="cap"><b>رمضان 2026</b><span>ستاند طلاب من أجل مصر</span></figcaption></figure>
+      <figure class="it ds rv" data-c="b" data-full="assets/work/d636.webp" tabindex="0" style="--bg:#d2aa64"><img src="assets/work/d636-s.webp" alt="عيد تحرير سيناء 44، شاشة الندوة" loading="lazy"><span class="badge">بنرات</span><figcaption class="cap"><b>عيد تحرير سيناء 44</b><span>شاشة الندوة</span></figcaption></figure>
+      <figure class="it ds tall rv" data-c="i" data-full="assets/work/d1605.webp" tabindex="0" style="--bg:#221f27"><img src="assets/work/d1605-s.webp" alt="كلية الآداب، غلاف كتاب اليوبيل" loading="lazy"><span class="badge">دعوات وأغلفة</span><figcaption class="cap"><b>كلية الآداب</b><span>غلاف كتاب اليوبيل</span></figcaption></figure>
+      <figure class="it ds rv" data-c="y" data-full="assets/work/d647.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d647-s.webp" alt="الدورة الرمضانية، لوحة دايرة · 2026" loading="lazy"><span class="badge">لوحات ويفط</span><figcaption class="cap"><b>الدورة الرمضانية</b><span>لوحة دايرة · 2026</span></figcaption></figure>
+      <figure class="it ds rv" data-c="c" data-full="assets/work/d769.webp" tabindex="0" style="--bg:#e5ded4"><img src="assets/work/d769-s.webp" alt="BE FIT 2026، شهادة · 2026" loading="lazy"><span class="badge">شهادات</span><figcaption class="cap"><b>BE FIT 2026</b><span>شهادة · 2026</span></figcaption></figure>
+      <figure class="it rv" data-c="p" data-r data-full="assets/work/thanks-shield.webp" tabindex="0"><img src="assets/work/thanks-shield-s.webp" alt="درع شكر وتقدير، قطيفة بالطباعة" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>درع شكر وتقدير</b><span>قطيفة بالطباعة</span></figcaption></figure>
+      <figure class="it ds rv" data-c="p" data-full="assets/work/d1585.webp" tabindex="0" style="--bg:#e2e2e2"><img src="assets/work/d1585-s.webp" alt="كلية الآداب، ميداليات اليوبيل" loading="lazy"><span class="badge">دروع وميداليات</span><figcaption class="cap"><b>كلية الآداب</b><span>ميداليات اليوبيل</span></figcaption></figure>
+      <figure class="it ds rv" data-c="l" data-full="assets/work/d639.webp" tabindex="0" style="--bg:#ffffff"><img src="assets/work/d639-s.webp" alt="عيد تحرير سيناء، الشعار" loading="lazy"><span class="badge">لوجوهات</span><figcaption class="cap"><b>عيد تحرير سيناء</b><span>الشعار</span></figcaption></figure>
+    </div>
+    <button class="btn btn-navy more-btn" id="more" type="button">شوف شغل أكتر</button>
+    <div class="vids-head" id="videos"><h3>شوف الشغل بيتحرك</h3><p>فيديوهات قصيرة، كل واحد عن نوع شغل.</p></div>
+    <div class="vids" tabindex="0" role="group" aria-label="فيديوهات شغل إنجاز">
+      <button class="vid" type="button" data-video="shields"><img src="assets/video/shields.webp" width="480" height="853" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="cap"><b>شغل الدروع</b><span>تكريم يفضل قدّام صاحبه</span></span></button>
+      <button class="vid" type="button" data-video="certificates"><img src="assets/video/certificates.webp" width="480" height="853" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="cap"><b>شهادات التقدير</b><span>شهادة تتعلّق على الحيطة</span></span></button>
+      <button class="vid" type="button" data-video="powerpoint"><img src="assets/video/powerpoint.webp" width="480" height="853" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="cap"><b>تصميم الباور بوينت</b><span>عرض يشرح شغلك</span></span></button>
+      <button class="vid" type="button" data-video="cards"><img src="assets/video/cards.webp" width="480" height="853" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="cap"><b>الآيديهات والكارنيهات</b><span>كل واحد باسمه ومكانه</span></span></button>
+      <button class="vid" type="button" data-video="academies"><img src="assets/video/academies.webp" width="480" height="853" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="cap"><b>باكدج الأكاديميات</b><span>ميداليات وبنرات ولوجوهات</span></span></button>
+      <button class="vid" type="button" data-video="books"><img src="assets/video/books.webp" width="480" height="853" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="cap"><b>المذكرات والكتب</b><span>من خط الإيد لكتاب</span></span></button>
     </div>
     <div class="cat rv">
       <div class="cat-tx"><b>عايز تشوف كل منتجاتنا؟</b><span>كتالوج منتجات إنجاز 2026 فيه الدروع والجوايز والبراويز والبنرات بالصور.</span></div>
@@ -736,7 +954,7 @@ footer .slogan{font-family:"Amiri",serif;font-size:1.6rem;color:var(--gold-2);ma
           <li><span class="ck"><svg class="ico"><use href="#i-check"/></svg></span>يفط أعضاء اللجنة</li>
           <li><span class="ck"><svg class="ico"><use href="#i-check"/></svg></span>تعديلين على التصميم</li>
         </ul>
-        <div class="price">السعر: <small>يتحدد قريب</small></div>
+        <div class="price">السعر: <small>حسب المقاسات والتفاصيل</small></div>
         <a href="#order" class="btn btn-line" data-pkg="أساسي">اطلب الباقة</a>
       </div>
       <div class="pkg feat rv" style="--d:.1s">
@@ -748,7 +966,7 @@ footer .slogan{font-family:"Amiri",serif;font-size:1.6rem;color:var(--gold-2);ma
           <li><span class="ck"><svg class="ico"><use href="#i-check"/></svg></span>بوست تهنئة للسوشيال</li>
           <li><span class="ck"><svg class="ico"><use href="#i-check"/></svg></span>دعوة واتساب للمناقشة</li>
         </ul>
-        <div class="price">السعر: <small>يتحدد قريب</small></div>
+        <div class="price">السعر: <small>حسب المقاسات والتفاصيل</small></div>
         <a href="#order" class="btn btn-gold" data-pkg="مميز">اطلب الباقة</a>
       </div>
       <div class="pkg rv" style="--d:.2s">
@@ -760,7 +978,7 @@ footer .slogan{font-family:"Amiri",serif;font-size:1.6rem;color:var(--gold-2);ma
           <li><span class="ck"><svg class="ico"><use href="#i-check"/></svg></span>فيديو تهنئة موشن 20–30 ثانية</li>
           <li><span class="ck"><svg class="ico"><use href="#i-check"/></svg></span>برواز أو درع تذكاري</li>
         </ul>
-        <div class="price">السعر: <small>يتحدد قريب</small></div>
+        <div class="price">السعر: <small>حسب المقاسات والتفاصيل</small></div>
         <a href="#order" class="btn btn-line" data-pkg="VIP">اطلب الباقة</a>
       </div>
     </div>
@@ -926,13 +1144,13 @@ footer .slogan{font-family:"Amiri",serif;font-size:1.6rem;color:var(--gold-2);ma
         <a href="https://wa.me/201150945139" target="_blank" rel="noopener"><span class="i w"><svg class="ico"><use href="#i-chat"/></svg></span><span><b>واتساب</b><small dir="ltr">0115 094 5139</small></span><svg class="ico arr"><use href="#i-arrow"/></svg></a>
         <a href="tel:+201150945139"><span class="i"><svg class="ico"><use href="#i-phone"/></svg></span><span><b>اتصل بينا</b><small dir="ltr">0115 094 5139</small></span><svg class="ico arr"><use href="#i-arrow"/></svg></a>
         <a href="https://facebook.com/engazz2020" target="_blank" rel="noopener"><span class="i f"><svg class="ico"><use href="#i-fb"/></svg></span><span><b>صفحتنا على فيسبوك</b><small>engazz2020</small></span><svg class="ico arr"><use href="#i-arrow"/></svg></a>
-        <div><span class="i"><svg class="ico"><use href="#i-clock"/></svg></span><span><b>المواعيد</b><small>(هتتحدد)</small></span></div>
+        <div><span class="i"><svg class="ico"><use href="#i-clock"/></svg></span><span><b>الميعاد</b><small>ابعت رسالتك، ونتفق على ميعاد التسليم</small></span></div>
       </div>
       <div class="map rv" style="--d:.1s">
         <div>
           <div class="pin"><svg class="ico"><use href="#i-pin"/></svg></div>
           <b>إنجاز للدعاية والإعلان</b>
-          <p>هنا هتتحط خريطة جوجل للمحل (محتاج العنوان أو لينك الموقع)</p>
+          <p>كلمنا الأول على واتساب، ونتفق على التسليم</p>
           <div class="areas"><span>سوهاج</span><span>المنشأة</span><span>جرجا</span><span>طهطا</span><span>طما</span><span>أخميم</span></div>
         </div>
       </div>
@@ -964,14 +1182,14 @@ footer .slogan{font-family:"Amiri",serif;font-size:1.6rem;color:var(--gold-2);ma
       </div>
       <div>
         <h4>خدماتنا</h4>
-        <ul><li><a href="#lines">إنجاز أكاديمي</a></li><li><a href="#lines">إنجاز رياضي</a></li><li><a href="#lines">إنجاز للمؤسسات والفعاليات</a></li><li><a href="#packages">الباقات</a></li></ul>
+        <ul><li><a href="#lines">إنجاز أكاديمي</a></li><li><a href="#lines">إنجاز رياضي</a></li><li><a href="#lines">إنجاز للمؤسسات والفعاليات</a></li><li><a href="#services">خدمات تانية</a></li><li><a href="#packages">الباقات</a></li></ul>
       </div>
       <div>
         <h4>تواصل</h4>
         <ul><li><a href="https://wa.me/201150945139" target="_blank" rel="noopener">واتساب: <span dir="ltr">01150945139</span></a></li><li><a href="tel:+201150945139">اتصل: <span dir="ltr">01150945139</span></a></li><li><a href="https://facebook.com/engazz2020" target="_blank" rel="noopener">فيسبوك</a></li><li><a href="#order">اطلب بنر مناقشتك</a></li><li><a href="downloads/engaz-catalog-2026.pdf" target="_blank" rel="noopener">كتالوج المنتجات (PDF)</a></li></ul>
       </div>
     </div>
-    <div class="f-bot"><span>© <span id="yr">2026</span> <b>إنجاز للدعاية والإعلان</b> · سوهاج</span><a href="#designer" class="f-credit"><img src="assets/mahmoud-logo-128.webp" width="40" height="40" alt="">تصميم محمود شعبان</a></div>
+    <div class="f-bot"><span>© <span id="yr">2026</span> <b>إنجاز للدعاية والإعلان</b> · سوهاج</span><span>بنعدّ زيارات الموقع من غير ما نسجّل أسماء</span><a href="#designer" class="f-credit"><img src="assets/mahmoud-logo-128.webp" width="40" height="40" alt="">تصميم محمود شعبان</a></div>
   </div>
 </footer>
 
@@ -979,8 +1197,21 @@ footer .slogan{font-family:"Amiri",serif;font-size:1.6rem;color:var(--gold-2);ma
   <span class="w"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg></span>
   <span class="t">كلمنا على واتساب</span>
 </a>
+<section class="guide" id="guide" aria-label="تميمة إنجاز، دليلك في الموقع">
+  <button class="g-open" id="gOpen" type="button" aria-expanded="false" aria-controls="gPanel"><span class="g-hi" id="gHi">بتدوّر على حاجة؟<b>كلّمني</b></span><span class="g-fig" id="gMini" role="img" aria-label="تميمة إنجاز"></span></button>
+  <div class="g-panel" id="gPanel" hidden>
+    <div class="g-top">
+      <div class="g-fig" id="gFig" aria-hidden="true"></div>
+      <div class="g-talk"><p class="g-you" id="gYou" hidden></p><p class="g-say" id="gSay" aria-live="polite"></p></div>
+      <div class="g-ctl"><button type="button" id="gMute" aria-pressed="false" aria-label="صوت التميمة"><svg class="ico"><use href="#i-sound"/></svg></button><button type="button" id="gClose" aria-label="اقفل"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    </div>
+    <div class="g-chips" id="gChips"></div>
+    <form class="g-form" id="gForm"><button type="button" class="g-mic" id="gMic" hidden aria-label="اتكلم"><svg class="ico"><use href="#i-mic"/></svg></button><input id="gIn" autocomplete="off" enterkeyhint="send" maxlength="160" placeholder="اكتب عايز إيه…" aria-label="اكتب سؤالك للتميمة"><button class="g-send" aria-label="ابعت"><svg class="ico"><use href="#i-send"/></svg></button></form>
+  </div>
+</section>
 <div class="toast" id="toast"><svg class="ico"><use href="#i-check"/></svg><span id="toastTx"></span></div>
 
+<script src="assets/counter.js"></script>
 <script>
 const WA = "201150945139";
 const roles = ["مشرف","مناقش","رئيس اللجنة","مشرف مشارك"];
@@ -1074,39 +1305,53 @@ $$(".line").forEach(card => card.addEventListener("pointermove", e => {
   card.style.setProperty("--my", (e.clientY - r.top) + "px");
 }));
 
-/* ---------- portfolio filter (sliding pill) ---------- */
-(() => {
-  const f = $("#filters"), bg = f.querySelector(".pill-bg");
+/* ---------- portfolio: filter + show more ---------- */
+const gallery = (() => {
+  const f = $("#filters"), bg = f.querySelector(".pill-bg"), items = $$("#gal .it"), more = $("#more");
+  const page = innerWidth < 600 ? 12 : 20;
+  let cur = "all", limit = page;
+  const match = it => cur === "all" || (cur === "r" ? "r" in it.dataset : it.dataset.c === cur);
   const place = b => { bg.style.width = b.offsetWidth + "px"; bg.style.left = b.offsetLeft + "px"; };
-  addEventListener("load", () => place(f.querySelector(".on"))); place(f.querySelector(".on"));
-  addEventListener("resize", () => place(f.querySelector(".on")));
-  f.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
+  const draw = () => {
+    let n = 0;
+    items.forEach(it => { const m = match(it); it.classList.toggle("off", !m || ++n > limit); if (m && cur !== "all") it.classList.add("in"); });
+    more.hidden = n <= limit;
+  };
+  const set = k => {
+    const b = f.querySelector(`[data-f="${k}"]`); if (!b) return;
+    cur = k; limit = page;
     f.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); place(b);
-    const items = $$("#gal .it");
-    items.forEach(it => it.classList.add("fade"));
-    setTimeout(() => {
-      items.forEach(it => {
-        const show = b.dataset.f === "all" || it.dataset.c === b.dataset.f;
-        it.classList.toggle("hide", !show);
-      });
-      requestAnimationFrame(() => items.forEach(it => it.classList.remove("fade")));
-    }, 250);
-  });
+    f.scrollTo({left: b.offsetLeft - (f.clientWidth - b.offsetWidth) / 2, behavior: "smooth"});
+    draw();
+  };
+  const fit = () => place(f.querySelector(".on"));
+  draw(); fit(); addEventListener("load", fit); addEventListener("resize", fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  f.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { set(b.dataset.f); track("filter", b.dataset.f); } });
+  more.onclick = () => { limit += page; draw(); };
+  return {set, shown: () => items.filter(it => !it.classList.contains("off")), all: () => items.filter(match)};
 })();
 
-/* ---------- lightbox ---------- */
+/* ---------- lightbox (photos + videos) ---------- */
 (() => {
-  const lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role","dialog"); lb.setAttribute("aria-modal","true");
-  lb.innerHTML = '<button class="lb-x" aria-label="اقفل"><svg class="ico"><use href="#i-x"/></svg></button><button class="lb-n lb-prev" aria-label="اللي قبلها"><svg class="ico"><use href="#i-arrow"/></svg></button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-n lb-next" aria-label="اللي بعدها"><svg class="ico"><use href="#i-arrow"/></svg></button>';
+  const lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role","dialog"); lb.setAttribute("aria-modal","true"); lb.setAttribute("aria-label","عرض الشغل");
+  lb.innerHTML = '<button class="lb-x" aria-label="اقفل"><svg class="ico"><use href="#i-x"/></svg></button><button class="lb-n lb-prev" aria-label="اللي قبلها"><svg class="ico"><use href="#i-arrow"/></svg></button><figure><img alt=""><video controls playsinline preload="none" hidden></video><figcaption></figcaption></figure><button class="lb-n lb-next" aria-label="اللي بعدها"><svg class="ico"><use href="#i-arrow"/></svg></button>';
   document.body.appendChild(lb);
-  const img = lb.querySelector("img"), cap = lb.querySelector("figcaption"); let list = [], i = 0;
-  const show = () => { const it = list[i]; img.src = it.dataset.full; img.alt = it.querySelector("img").alt; cap.innerHTML = it.querySelector(".cap").innerHTML; };
-  const open = it => { list = $$("#gal .it:not(.hide)"); i = list.indexOf(it); show(); lb.classList.add("on"); document.body.style.overflow = "hidden"; };
-  const close = () => { lb.classList.remove("on"); document.body.style.overflow = ""; };
+  const img = lb.querySelector("img"), vid = lb.querySelector("video"), cap = lb.querySelector("figcaption"), x = lb.querySelector(".lb-x");
+  let list = [], i = 0, back = null;
+  const show = () => {
+    const it = list[i], v = it.dataset.video;
+    vid.pause(); img.hidden = !!v; vid.hidden = !v; img.style.display = v ? "none" : ""; vid.style.display = v ? "" : "none";
+    if (v) { vid.src = `assets/video/${v}.mp4`; vid.poster = `assets/video/${v}.webp`; vid.play().catch(() => {}); track("video", v); }
+    else { vid.removeAttribute("src"); img.src = it.dataset.full; img.alt = it.querySelector("img").alt; }
+    cap.innerHTML = it.querySelector(".cap").innerHTML;
+  };
+  const open = (it, l) => { back = it; list = l; i = list.indexOf(it); show(); lb.classList.add("on"); document.body.style.overflow = "hidden"; x.focus(); };
+  const close = () => { lb.classList.remove("on"); vid.pause(); document.body.style.overflow = ""; if (back) back.focus({preventScroll:true}); };
   const step = d => { i = (i + d + list.length) % list.length; show(); };
-  $$("#gal .it").forEach(it => { it.addEventListener("click", () => open(it)); it.addEventListener("keydown", e => { if (e.key === "Enter") open(it); }); });
-  lb.querySelector(".lb-x").onclick = close;
+  $$("#gal .it").forEach(it => { it.addEventListener("click", () => open(it, gallery.all())); it.addEventListener("keydown", e => { if (e.key === "Enter") open(it, gallery.all()); }); });
+  const vids = $$(".vid"); vids.forEach(v => v.addEventListener("click", () => open(v, vids)));
+  x.onclick = close;
   lb.querySelector(".lb-prev").onclick = e => { e.stopPropagation(); step(-1); };
   lb.querySelector(".lb-next").onclick = e => { e.stopPropagation(); step(1); };
   lb.addEventListener("click", e => { if (e.target === lb) close(); });
@@ -1200,5 +1445,7 @@ $("#orderForm").addEventListener("submit", e => {
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lines)}`, "_blank");
 });
 </script>
+<script src="assets/voice/voice.js"></script>
+<script src="assets/guide.js"></script>
 </body>
 </html>

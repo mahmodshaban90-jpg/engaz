@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>أرقام موقع إنجاز</title>
+<link rel="icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:#F6F3EC;color:#18203a;line-height:1.6;padding:0 16px 60px}
+main,header{max-width:980px;margin:auto}
+h1,h2,.n{font-family:"Alexandria",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 0}
+header h1{font-size:1.4rem;display:flex;align-items:center;gap:12px}
+header img{width:52px;height:52px}
+.per{display:flex;gap:6px}
+button{font:inherit;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid #ddd5c6;background:#fff;color:#18203a;cursor:pointer}
+button[aria-pressed=true]{background:#0A1426;color:#fff;border-color:#0A1426}
+button:focus-visible,input:focus-visible,.col:focus-visible{outline:3px solid #D9690A;outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:#fff;border:1px solid #ebe5d9;border-radius:16px;padding:18px}
+.card .n{font-size:2rem;font-weight:800;line-height:1.2;color:#0A1426}
+.card small,.mut{color:#5f6880;font-size:.88rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.wide{margin-top:12px}
+h2{font-size:1.02rem;margin-bottom:14px;color:#0A1426}
+.chart{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid #d8d0c0;direction:ltr;position:relative}
+.col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.col i{display:block;width:100%;max-width:24px;background:#D9690A;border-radius:4px 4px 0 0}
+.col:hover i,.col:focus i{background:#0A1426}
+.ax{display:flex;justify-content:space-between;direction:ltr;font-size:.8rem;color:#5f6880;margin-top:6px}
+.tip{min-height:1.6em;font-size:.92rem;font-weight:600;color:#0A1426;margin-bottom:8px}
+.r{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:.94rem}
+.r b{height:10px;background:#2A6A92;border-radius:0 0 0 0;border-start-end-radius:4px;border-end-end-radius:4px;display:block;min-width:2px}
+.r span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+form{max-width:420px;margin:12vh auto 0;display:grid;gap:12px}
+input{font:inherit;padding:12px 16px;border-radius:12px;border:1px solid #ddd5c6}
+@media (max-width:720px){.tiles{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1><img src="assets/engaz-logo-128.webp" alt="">أرقام موقع إنجاز</h1><div class="per" id="per" hidden><button data-d="7">7 أيام</button><button data-d="30" aria-pressed="true">30 يوم</button><button data-d="90">90 يوم</button></div></header>
+<main id="m"><p class="mut">بيحمّل…</p></main>
+<script src="assets/counter.js"></script>
+<script>
+const $ = s => document.querySelector(s), m = $("#m"), f = n => Number(n).toLocaleString("ar-EG");
+const N = {
+  facebook:"فيسبوك", instagram:"إنستجرام", whatsapp:"واتساب", google:"جوجل", youtube:"يوتيوب", tiktok:"تيك توك", direct:"كتب العنوان أو من رسالة", other:"غير كده", mobile:"موبايل", desktop:"كمبيوتر",
+  lines:"خطوط الخدمة", services:"خدمات تكمّل مناسبتك", work:"شغلنا", packages:"الباقات", order:"اطلب بنرك", how:"إزاي بنشتغل", designer:"المصمم", faq:"أسئلة", contact:"تواصل",
+  who:"إنتوا مين", real:"صور حقيقية", shields:"دروع وميداليات", certs:"شهادات", logos:"لوجوهات", banners:"بنرات", invites:"دعوات وأغلفة", stands:"ستاندات وبوابات", signs:"لوحات ويفط", videos:"فيديوهات", defense:"مناقشة رسالة", promo:"ترقية", ppt:"باور بوينت", books:"مذكرات وكتب", sports:"أكاديميات وفرق", cards:"كرنيهات", events:"فعاليات", price:"الأسعار", time:"ميعاد التسليم", catalog:"الكتالوج", thanks:"شكر", hello:"سلام", unknown:"سؤال ماعرفتش أرد عليه"
+};
+const V = {shields:"الدروع", certificates:"الشهادات", powerpoint:"الباور بوينت", cards:"الآيديهات", academies:"الأكاديميات", books:"المذكرات"};
+let country; try { country = new Intl.DisplayNames(["ar"], {type:"region"}); } catch (e) {}
+const place = c => { if (!c || c === "XX" || c === "T1") return "مش معروف"; try { return country.of(c); } catch (e) { return c; } };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bars = (title, list, name, empty) => { const max = Math.max(1, ...list.map(x => x.n)); return `<section class="card"><h2>${title}</h2>${list.length ? list.slice(0, 9).map(x => `<div class="r"><span>${esc(name(x.name))}</span><b style="width:${x.n / max * 100}%"></b><span>${f(x.n)}</span></div>`).join("") : `<p class="mut">${empty}</p>`}</section>`; };
+const day = d => new Date(d + "T12:00").toLocaleDateString("ar-EG", {day:"numeric", month:"long"});
+let key = location.hash.slice(1) || (() => { try { return localStorage.engazOwner || ""; } catch (e) { return ""; } })(), days = 30;
+
+const ask = msg => { $("#per").hidden = true; m.innerHTML = `<form><label for="k">${msg}</label><input id="k" type="password" autocomplete="off"><button aria-pressed="true">افتح</button></form>`; m.querySelector("form").onsubmit = e => { e.preventDefault(); key = $("#k").value.trim(); load(); }; };
+async function load() {
+  if (!key) return ask("اكتب كلمة السر عشان تشوف الأرقام");
+  let s; try { s = await ENGAZ_API("site_stats", {p_key: key, p_days: days}); } catch (e) { m.innerHTML = '<p>الأرقام مش راضية تفتح دلوقتي. جرّب تاني بعد شوية.</p>'; return; }
+  if (!s) return ask("كلمة السر دي مش صح، جرّب تاني");
+  try { localStorage.engazOwner = key; } catch (e) {}
+  history.replaceState(null, "", location.pathname);
+  $("#per").hidden = false;
+  const max = Math.max(1, ...s.days.map(d => d.n)), act = k => s.actions.filter(a => a.kind === k), wa = act("whatsapp")[0];
+  m.innerHTML = `<div class="tiles">
+    <div class="card"><div class="n">${f(s.today)}</div><small>زيارة النهارده</small></div>
+    <div class="card"><div class="n">${f(s.visitors)}</div><small>زائر في آخر ${f(days)} يوم</small></div>
+    <div class="card"><div class="n">${f(s.returning)}</div><small>منهم رجعوا تاني</small></div>
+    <div class="card"><div class="n">${f(wa ? wa.n : 0)}</div><small>زائر داس على واتساب</small></div></div>
+  <section class="card wide"><h2>الزيارات يوم بيوم</h2><div class="tip" id="tip">${f(s.visits)} زيارة في الفترة دي، و${f(s.total_visits)} من أول ما العداد اشتغل</div>
+    <div class="chart">${s.days.map(d => `<div class="col" tabindex="0" role="img" aria-label="${day(d.day)}: ${f(d.n)} زيارة"><i style="height:${d.n / max * 100}%"></i></div>`).join("")}</div>
+    <div class="ax"><span>${day(s.days[0].day)}</span><span>أعلى يوم: ${f(Math.max(...s.days.map(d => d.n)))}</span><span>${day(s.days.at(-1).day)}</span></div></section>
+  <div class="grid">
+    ${bars("جم منين", s.sources, n => N[n] || n, "لسه مفيش زيارات")}
+    ${bars("من أنهي بلد", s.countries, place, "لسه مفيش زيارات")}
+    ${bars("سألوا التميمة عن إيه", act("ask"), n => N[n] || n, "لسه محدش سأل")}
+    ${bars("وقفوا عند أنهي جزء", act("section"), n => N[n] || n, "لسه مفيش")}
+    ${bars("الفيديوهات اللي اتفتحت", act("video"), n => V[n] || n, "لسه محدش فتح فيديو")}
+    ${bars("بيدخلوا من إيه", s.devices, n => N[n] || n, "لسه مفيش زيارات")}
+  </div>
+  <p class="mut wide">الجهاز اللي بتفتح منه الصفحة دي مابيتعدّش. العداد بيعدّ الأجهزة، ومايعرفش أسماء الناس.</p>`;
+  const tip = $("#tip"), def = tip.textContent;
+  m.querySelectorAll(".col").forEach(c => { const on = () => tip.textContent = c.getAttribute("aria-label"), off = () => tip.textContent = def; c.onmouseenter = c.onfocus = on; c.onmouseleave = c.onblur = off; });
+}
+$("#per").onclick = e => { const b = e.target.closest("button"); if (!b) return; days = +b.dataset.d; document.querySelectorAll("#per button").forEach(x => x.setAttribute("aria-pressed", x === b)); load(); };
+load();
+</script>
+</body>
+</html>
