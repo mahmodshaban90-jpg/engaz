@@ -10,7 +10,7 @@ window.ENGAZ_API = async (fn, body) => {
 };
 (() => {
   window.track = () => {};
-  if (location.hostname !== "mahmodshaban90-jpg.github.io") return;   // التجربة على أي جهاز تاني ماتتعدّش
+  if (location.hostname !== "mahmodshaban90-jpg.github.io" || location.pathname.endsWith("/stats.html")) return;   // التجربة وصفحة الأرقام ماتتعدّش
   let id;
   try {
     if (localStorage.engazOwner) return;                              // جهاز محمود مايتعدّش
