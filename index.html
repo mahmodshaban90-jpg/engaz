@@ -574,6 +574,15 @@ footer .slogan{font-family:"Amiri",serif;font-size:1.6rem;color:var(--gold-2);ma
 .g-mic{background:var(--gold-soft);color:var(--gold)}
 .g-mic.on{background:var(--gold);color:#fff}
 .g-panel button:focus-visible,.g-chips a:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+.g-call{display:flex;gap:8px;padding:12px 14px 6px}
+.g-call button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--ivory);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.g-call button[aria-pressed=true]{background:var(--gold-soft);border-color:var(--gold-2)}
+.g-call .g-end{background:#b3261e;border-color:#b3261e;color:#fff}
+.g-note{padding:2px 18px 14px;font-size:.78rem;line-height:1.6;color:var(--muted)}
+.oncall .g-say{max-height:6.8em;overflow-y:auto}
+.oncall .g-you{color:#ffc58f;font-weight:600;white-space:normal}
+.oncall .g-you::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-inline-end:7px;animation:pulse-dot 1.2s infinite}
+@keyframes pulse-dot{50%{opacity:.25;transform:scale(.7)}}
 .spot{animation:spot 1.8s var(--ease)}
 @keyframes spot{0%,100%{box-shadow:inset 0 0 0 0 rgba(245,135,31,0)}30%{box-shadow:inset 0 0 0 6px rgba(245,135,31,.75)}}
 @media (max-width:640px){
@@ -996,7 +1005,7 @@ section[id]{scroll-margin-top:56px}.filters{scroll-margin-top:92px}
 <section id="order">
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker">اطلب أونلاين</span>
+      <span class="kicker">اطلب من هنا</span>
       <h2 class="h2">اطلب بنر مناقشتك <em>في دقيقتين</em></h2>
       <p class="lead">اكتب البيانات وأسماء اللجنة بنفسك عشان الأسماء والألقاب تطلع مظبوطة 100%، وشوف شكلها المبدئي قدامك وانت بتكتب. لما تدوس «ابعت»، هيفتح واتساب برسالة جاهزة فيها كل حاجة.</p>
     </div>
@@ -1198,7 +1207,7 @@ section[id]{scroll-margin-top:56px}.filters{scroll-margin-top:92px}
   <span class="t">كلمنا على واتساب</span>
 </a>
 <section class="guide" id="guide" aria-label="تميمة إنجاز، دليلك في الموقع">
-  <button class="g-open" id="gOpen" type="button" aria-expanded="false" aria-controls="gPanel"><span class="g-hi" id="gHi">بتدوّر على حاجة؟<b>كلّمني</b></span><span class="g-fig" id="gMini" role="img" aria-label="تميمة إنجاز"></span></button>
+  <button class="g-open" id="gOpen" type="button" aria-expanded="false" aria-controls="gPanel"><span class="g-hi" id="gHi">دوس عليا<b>واتكلم معايا</b></span><span class="g-fig" id="gMini" role="img" aria-label="تميمة إنجاز"></span></button>
   <div class="g-panel" id="gPanel" hidden>
     <div class="g-top">
       <div class="g-fig" id="gFig" aria-hidden="true"></div>
@@ -1206,7 +1215,9 @@ section[id]{scroll-margin-top:56px}.filters{scroll-margin-top:92px}
       <div class="g-ctl"><button type="button" id="gMute" aria-pressed="false" aria-label="صوت التميمة"><svg class="ico"><use href="#i-sound"/></svg></button><button type="button" id="gClose" aria-label="اقفل"><svg class="ico"><use href="#i-x"/></svg></button></div>
     </div>
     <div class="g-chips" id="gChips"></div>
-    <form class="g-form" id="gForm"><button type="button" class="g-mic" id="gMic" hidden aria-label="اتكلم"><svg class="ico"><use href="#i-mic"/></svg></button><input id="gIn" autocomplete="off" enterkeyhint="send" maxlength="160" placeholder="اكتب عايز إيه…" aria-label="اكتب سؤالك للتميمة"><button class="g-send" aria-label="ابعت"><svg class="ico"><use href="#i-send"/></svg></button></form>
+    <div class="g-call" id="gCall" hidden><button type="button" id="gMicOff" aria-pressed="false"><svg class="ico"><use href="#i-mic"/></svg><span>اكتم المايك</span></button><button type="button" class="g-end" id="gEnd">إنهاء المكالمة</button></div>
+    <form class="g-form" id="gForm"><button type="button" class="g-mic" id="gMic" hidden aria-label="كلّم التميمة بصوتك"><svg class="ico"><use href="#i-mic"/></svg></button><input id="gIn" autocomplete="off" enterkeyhint="send" maxlength="160" placeholder="اكتب عايز إيه…" aria-label="اكتب سؤالك للتميمة"><button class="g-send" aria-label="ابعت"><svg class="ico"><use href="#i-send"/></svg></button></form>
+    <p class="g-note">بترد عليك بالذكاء الاصطناعي، وصوتك بيعدّي على جوجل. بلاش بيانات شخصية.</p>
   </div>
 </section>
 <div class="toast" id="toast"><svg class="ico"><use href="#i-check"/></svg><span id="toastTx"></span></div>
@@ -1446,6 +1457,7 @@ $("#orderForm").addEventListener("submit", e => {
 });
 </script>
 <script src="assets/voice/voice.js"></script>
+<script src="assets/live.js"></script>
 <script src="assets/guide.js"></script>
 </body>
 </html>
